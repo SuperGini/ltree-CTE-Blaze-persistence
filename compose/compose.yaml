@@ -1,0 +1,10 @@
+services:
+  postgres_service:
+    container_name: postgres_query
+    image: postgres:18
+    environment:
+      POSTGRES_DB: service_auto
+      POSTGRES_USER: service_user
+      POSTGRES_PASSWORD: service_xt1_pass
+    ports:
+      - "5432:5432"
