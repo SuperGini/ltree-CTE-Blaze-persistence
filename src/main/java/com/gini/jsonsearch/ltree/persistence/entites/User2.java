@@ -37,6 +37,7 @@ public class User2 {
     private UUID id;
     private String firstName;
     private String lastName;
+    private boolean readyToWork;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "user2", cascade = CascadeType.ALL)
     private List<Address2> addresses = new ArrayList<>();

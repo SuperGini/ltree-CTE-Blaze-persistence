@@ -48,4 +48,28 @@ ORDER BY matchPercentage DESC, totalWeight DESC, u.last_name ASC
 LIMIT 20;
 
 EXPLAIN
-select u1_0.id,u1_0.first_name,u1_0.last_name,a1_0.id,a1_0.number,a1_0.street,s1_0.id,s1_0.level,s1_0.skills2_id,s2_0.id,s2_0.path,s2_0.skill_name from user2 u1_0 left join address2 a1_0 on u1_0.id=a1_0.user2_id left join user_skill s1_0 on u1_0.id=s1_0.user2_id left join skills2 s2_0 on s2_0.id=s1_0.skills2_id
+select u1_0.id,u1_0.first_name,u1_0.last_name,a1_0.id,a1_0.number,a1_0.street,s1_0.id,s1_0.level,s1_0.skills2_id,s2_0.id,s2_0.path,s2_0.skill_name from user2 u1_0 left join address2 a1_0 on u1_0.id=a1_0.user2_id left join user_skill s1_0 on u1_0.id=s1_0.user2_id left join skills2 s2_0 on s2_0.id=s1_0.skills2_id;
+
+EXPLAIN
+select u1_0.id,(select jsonb_agg(jsonb_build_object('f0','' || a1_0.id,'f1','' || a1_0.number,'f2','' || a1_0.street)) from address2 a1_0 where u1_0.id=a1_0.user2_id),u1_0.first_name,u1_0.last_name,(select jsonb_agg(jsonb_build_object('f0','' || s1_0.id,'f1','' || s1_0.level,'f2','' || s2_0.id,'f3','' || s2_0.skill_name)) from user_skill s1_0 left join skills2 s2_0 on s2_0.id=s1_0.skills2_id where u1_0.id=s1_0.user2_id) from user2 u1_0;
+
+
+SELECT u.first_name, u.last_name, sk.skill_name
+FROM user2 u
+JOIN user_skill us ON us.user2_id = u.id
+JOIN skills2 sk ON us.skills2_id = sk.id
+WHERE us.level = 1;
+
+select u1_0.id,(select jsonb_agg(jsonb_build_object('f0','' || a1_0.id,'f1','' || a1_0.number,'f2','' || a1_0.street)) from address2 a1_0 where u1_0.id=a1_0.user2_id),u1_0.first_name,u1_0.last_name,s1_0.id,s1_0.level,s2_0.id,s2_0.skill_name from user2 u1_0 left join user_skill s1_0 on u1_0.id=s1_0.user2_id left join skills2 s2_0 on s2_0.id=s1_0.skills2_id where s1_0.level=1;
+
+
+
+
+
+
+
+
+
+
+
+

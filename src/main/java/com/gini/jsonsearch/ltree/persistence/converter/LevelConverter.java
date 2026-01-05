@@ -2,14 +2,13 @@ package com.gini.jsonsearch.ltree.persistence.converter;
 
 import com.gini.jsonsearch.ltree.persistence.enums.Level;
 import jakarta.persistence.AttributeConverter;
-import jakarta.persistence.Converter;
 
 import static com.gini.jsonsearch.ltree.persistence.enums.Level.FOUR;
 import static com.gini.jsonsearch.ltree.persistence.enums.Level.ONE;
 import static com.gini.jsonsearch.ltree.persistence.enums.Level.THREE;
 import static com.gini.jsonsearch.ltree.persistence.enums.Level.TWO;
 
-@Converter
+
 public class LevelConverter implements AttributeConverter<Level, Integer> {
 
     @Override

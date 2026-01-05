@@ -19,5 +19,7 @@ CREATE INDEX gist_index_path ON skills2 USING GIST (path);
 
 ### Blaze persistence
 #### CTE
-1.https://github.com/Blazebit/blaze-persistence/discussions/1769
+1. https://github.com/Blazebit/blaze-persistence/discussions/1769
 2. https://stackoverflow.com/questions/67302342/how-to-avoid-n1-problem-with-native-sql-query-in-springboot-with-hibernate/67336967#67336967
+3. https://persistence.blazebit.com/documentation/1.6/entity-view/manual/en_US/#spring-data-integration
+4. https://stackoverflow.com/questions/30088649/how-to-use-multiple-join-fetch-in-one-jpql-query

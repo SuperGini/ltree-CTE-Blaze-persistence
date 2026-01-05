@@ -1,6 +1,6 @@
 package com.gini.jsonsearch.ltree.controllers;
 
-import com.gini.jsonsearch.ltree.persistence.projection.UserSkillMatchProjection;
+
 import com.gini.jsonsearch.ltree.persistence.projection.UserSkillMatchRecord;
 import com.gini.jsonsearch.ltree.services.User2Service;
 import lombok.RequiredArgsConstructor;

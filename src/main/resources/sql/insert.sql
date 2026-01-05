@@ -14,11 +14,11 @@ CREATE INDEX idx_user_skill_user_id ON user_skill(user2_id);
 CREATE INDEX idx_user_skill_skill_id ON user_skill(skills2_id);
 
 -- 4. populate database
-INSERT INTO user2 (id, first_name, last_name)
-VALUES ('019b3dbe-8915-76fe-826b-4a98fdaf17dc', 'gigel', 'barosanu'),
-       ('019b3dbe-f650-7799-84c2-a70307d6ac5c', 'fane', 'babanu'),
-       ('019b3dbf-1307-7a1d-84d9-e8f17cfc77c1', 'gica', 'petrescu'),
-       ('019b3dbf-31b5-7ac3-a15c-b946dcbb8a90', 'faraonu', 'ginitoru');
+INSERT INTO user2 (id, first_name, last_name, ready_to_work)
+VALUES ('019b3dbe-8915-76fe-826b-4a98fdaf17dc', 'gigel', 'barosanu', true),
+       ('019b3dbe-f650-7799-84c2-a70307d6ac5c', 'fane', 'babanu', true),
+       ('019b3dbf-1307-7a1d-84d9-e8f17cfc77c1', 'gica', 'petrescu', false),
+       ('019b3dbf-31b5-7ac3-a15c-b946dcbb8a90', 'faraonu', 'ginitoru', false);
 
 
 INSERT INTO skills2 (id, path, skill_name)
@@ -61,7 +61,6 @@ VALUES ('019b415c-6038-7411-8916-0961b68ef2ad', 'street1', '019b3dbe-8915-76fe-8
        ('019b415c-c330-7479-b448-07efee4d1f17', 'street6', '019b3dbf-1307-7a1d-84d9-e8f17cfc77c1'),
        ('019b415c-d231-7ae6-9389-be5b1a7bd966', 'street7', '019b3dbf-1307-7a1d-84d9-e8f17cfc77c1'),
        ('019b415c-e982-7c27-ae1d-7b686a2f6e3e', 'street8', '019b3dbe-f650-7799-84c2-a70307d6ac5c');
-
 
 INSERT INTO user_skill (id, level, user2_id, skills2_id)
 VALUES

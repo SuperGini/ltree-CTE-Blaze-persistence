@@ -1,6 +1,5 @@
 package com.gini.jsonsearch.ltree.services;
 
-import com.gini.jsonsearch.ltree.persistence.projection.UserSkillMatchProjection;
 import com.gini.jsonsearch.ltree.persistence.projection.UserSkillMatchRecord;
 import com.gini.jsonsearch.ltree.persistence.repository.Skills2Repository;
 import com.gini.jsonsearch.ltree.persistence.repository.UserRepository;
