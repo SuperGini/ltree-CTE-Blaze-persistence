@@ -63,6 +63,49 @@ WHERE us.level = 1;
 select u1_0.id,(select jsonb_agg(jsonb_build_object('f0','' || a1_0.id,'f1','' || a1_0.number,'f2','' || a1_0.street)) from address2 a1_0 where u1_0.id=a1_0.user2_id),u1_0.first_name,u1_0.last_name,s1_0.id,s1_0.level,s2_0.id,s2_0.skill_name from user2 u1_0 left join user_skill s1_0 on u1_0.id=s1_0.user2_id left join skills2 s2_0 on s2_0.id=s1_0.skills2_id where s1_0.level=1;
 
 
+-- doStuff3 method query
+EXPLAIN
+select
+    uc1_0.user_id,
+    uc1_0.first_name,
+    uc1_0.score
+from (
+         select
+             u1_0.id,
+             u1_0.first_name,
+             ((sum(bmc1_0.max_score)/cast(4.0 as float(53)))*100)
+         from (
+                  select
+                      u1_0.id,
+                      tpc1_0.path,
+                      max(case
+                              when s2_0.path <@ tpc1_0.path::ltree=true then 1.0
+                              when nlevel(lca(s2_0.path, tpc1_0.path::ltree))>=2 then 0.4
+                              when nlevel(lca(s2_0.path, tpc1_0.path::ltree))=1 then 0.2
+                              else 0 end
+                      )
+                  from user2 u1_0
+                           join user_skill s1_0 on u1_0.id=s1_0.user2_id
+                           join skills2 s2_0 on s2_0.id=s1_0.skills2_id,
+                       (
+                           select ve1_0.val
+                           from (
+                                    select * from (
+                                                      VALUES
+                                                          (cast('software.backend.java' as varchar)),
+                                                          (cast('cloud.azure.aks' as varchar)),
+                                                          (cast('cloud.aws.aws_s3' as varchar)),
+                                                          (cast('ai.computer_vision.yolo' as varchar))
+                                                  ) fltr_nulls_tbl_als_(val)
+                                    where fltr_nulls_tbl_als_.val is not null
+                                ) ve1_0
+                       ) tpc1_0(path)
+                  group by u1_0.id,tpc1_0.path
+              ) bmc1_0(user_id,target_path,max_score)
+                  join user2 u1_0 on (u1_0.id=bmc1_0.user_id)
+         group by u1_0.id,u1_0.first_name
+         order by ((sum(bmc1_0.max_score)/4.0)*100) desc nulls last
+     ) uc1_0(user_id,first_name,score);
 
 
 

@@ -213,3 +213,77 @@ FROM (
      ) AS results
 GROUP BY results.user2_id
 ORDER BY total_score DESC;
+
+SELECT
+    results.user2_id,
+    SUM(results.best_weight) AS total_score
+FROM (
+         -- Your original query starts here
+         SELECT us.user2_id,
+                target.path,
+                MAX(CASE
+                        WHEN s.path <@ target.path THEN 1.0
+                        WHEN nlevel(lca(s.path, target.path)) >= 2 THEN 0.4
+                        WHEN nlevel(lca(s.path, target.path)) = 1 THEN 0.2
+                        ELSE 0
+                    END) AS best_weight
+         FROM user_skill us
+                  JOIN skills2 s ON us.skills2_id = s.id
+                  CROSS JOIN unnest(ARRAY ['software.backend.java', 'cloud.azure.aks', 'cloud.aws.aws_s3', 'ai.computer_vision.yolo']::ltree[]) AS target(path)
+         GROUP BY us.user2_id, target.path
+         -- Your original query ends here
+     ) AS results
+GROUP BY results.user2_id
+ORDER BY total_score DESC;
+
+
+SELECT
+    results.user2_id,
+    SUM(results.best_weight) AS total_score
+FROM (
+         -- Your original query starts here
+         SELECT userSkills.user2_id,
+                target.path,
+                MAX(CASE
+                        WHEN s.path <@ target.path THEN 1.0
+                        WHEN nlevel(lca(s.path, target.path)) >= 2 THEN 0.4
+                        WHEN nlevel(lca(s.path, target.path)) = 1 THEN 0.2
+                        ELSE 0
+                    END) AS best_weight
+         FROM user_skill userSkills
+                  JOIN skills2 s ON userSkills.skills2_id = s.id
+                  CROSS JOIN unnest(ARRAY ['software.backend.java', 'cloud.azure.aks', 'cloud.aws.aws_s3', 'ai.computer_vision.yolo']::ltree[]) AS target(path)
+         GROUP BY userSkills.user2_id, target.path
+         -- Your original query ends here
+     ) AS results
+GROUP BY results.user2_id
+ORDER BY total_score DESC;
+
+
+
+
+
+
+WITH user_skill_weights AS (
+    -- Step 1: Calculate the best weight per user per target skill
+    SELECT
+        us.user2_id,
+        target.path AS target_path,
+        MAX(CASE
+                WHEN s.path <@ target.path THEN 1.0
+                WHEN nlevel(lca(s.path, target.path)) >= 2 THEN 0.4
+                WHEN nlevel(lca(s.path, target.path)) = 1 THEN 0.2
+                ELSE 0
+            END) AS best_weight
+    FROM user_skill us
+             JOIN skills2 s ON us.skills2_id = s.id
+             CROSS JOIN unnest(ARRAY ['software.backend.java', 'cloud.azure.aks', 'cloud.aws.aws_s3', 'ai.computer_vision.yolo']::ltree[]) AS target(path)
+    GROUP BY us.user2_id, target.path
+)
+-- Step 2: Aggregate the weights to get the final score per user
+SELECT
+    user2_id,
+    SUM(best_weight) AS total_score
+FROM user_skill_weights
+GROUP BY user2_id
+ORDER BY total_score DESC;

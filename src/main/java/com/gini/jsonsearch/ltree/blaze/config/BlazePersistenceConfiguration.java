@@ -17,7 +17,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-@EnableEntityViews("com.gini.jsonsearch.ltree.blaze.views")
+@EnableEntityViews({"com.gini.jsonsearch.ltree.blaze.views", "com.gini.jsonsearch.ltree.cte.viewsAndCte"})
 public class BlazePersistenceConfiguration {
 
     @PersistenceUnit
@@ -26,65 +26,64 @@ public class BlazePersistenceConfiguration {
     @Bean
     public CriteriaBuilderFactory createCriteriaBuilderFactory() {
         CriteriaBuilderConfiguration config = Criteria.getDefault();
-        // do some configuration
-// 1. Wrap "score_ltree" in a JpqlFunctionGroup
-//        config.registerFunction(new JpqlFunctionGroup("score_ltree", new JpqlFunction() {
-//            @Override
-//            public boolean hasArguments() { return true; }
-//
-//            @Override
-//            public boolean hasParenthesesIfNoArguments() { return true; }
-//
-//            @Override
-//            public Class<?> getReturnType(Class<?> firstArgumentType) {
-//                return Double.class; // Important for Hibernate 7
-//            }
-//
-//            @Override
-//            public void render(FunctionRenderContext context) {
-//                context.addChunk("CASE WHEN ");
-//                context.addArgument(0); // This is us.skills2.path (ltree)
-//                context.addChunk(" <@ ");
-//                context.addArgument(1); // This is the search array (ltree[])
-//                context.addChunk(" THEN 1.0 ");
-//
-//                // CHANGE HERE: combine the single path into the array using array_append
-//                context.addChunk("WHEN nlevel(lca_any(array_append(");
-//                context.addArgument(1); // The array
-//                context.addChunk(", ");
-//                context.addArgument(0); // The single path
-//                context.addChunk("))) >= 2 THEN 0.4 ");
-//
-//                context.addChunk("WHEN nlevel(lca_any(array_append(");
-//                context.addArgument(1);
-//                context.addChunk(", ");
-//                context.addArgument(0);
-//                context.addChunk("))) = 1 THEN 0.2 ELSE 0.0 END");}
-//        }));
-//
-//        // 2. Wrap "cast_ltree_array" in a JpqlFunctionGroup
-//        config.registerFunction(new JpqlFunctionGroup("cast_ltree_array", new JpqlFunction() {
-//            @Override
-//            public boolean hasArguments() { return true; }
-//
-//            @Override
-//            public boolean hasParenthesesIfNoArguments() {
-//                return true;
-//            }
-//
-//            @Override
-//            public Class<?> getReturnType(Class<?> firstArgumentType) {
-//                return String[].class;
-//            }
-//
-//            @Override
-//            public void render(FunctionRenderContext context) {
-//                context.addChunk("string_to_array(");
-//                context.addArgument(0);
-//                context.addChunk(", ',')::ltree[]");
-//            }
-//        }));
-//        config.setProperty("com.blazebit.persistence.parameter_rebind_allowed", "true");
+
+        JpqlFunction isAncestorFn = new JpqlFunction() {
+            @Override
+            public boolean hasArguments() {
+                return false;
+            }
+
+            @Override
+            public boolean hasParenthesesIfNoArguments() {
+                return false;
+            }
+
+            @Override
+            public Class<?> getReturnType(Class<?> firstArgumentType) {
+                return null;
+            }
+
+            @Override
+            public void render(FunctionRenderContext context) {
+                context.addArgument(0);
+                context.addChunk(" <@ ");
+                context.addArgument(1);
+                context.addChunk("::ltree");
+            }
+        };
+        // Register it: First arg is the name, second is whether it's an aggregate (false),
+        // third is the function implementation
+        config.registerFunction(new JpqlFunctionGroup("ltree_isancestor", isAncestorFn));
+
+        // 2. Create the LCA Function Group
+        JpqlFunction lcaFn = new JpqlFunction() {
+            @Override
+            public boolean hasArguments() {
+                return false;
+            }
+
+            @Override
+            public boolean hasParenthesesIfNoArguments() {
+                return false;
+            }
+
+            @Override
+            public Class<?> getReturnType(Class<?> firstArgumentType) {
+                return null;
+            }
+
+            @Override
+            public void render(FunctionRenderContext context) {
+                context.addChunk("lca(");
+                context.addArgument(0);
+                context.addChunk(", ");
+                context.addArgument(1);
+                context.addChunk("::ltree)");
+            }
+        };
+        config.registerFunction(new JpqlFunctionGroup("ltree_lca", lcaFn));
+
+
         return config.createCriteriaBuilderFactory(entityManagerFactory);
     }
 

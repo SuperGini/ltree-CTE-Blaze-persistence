@@ -15,10 +15,10 @@ CREATE INDEX idx_user_skill_skill_id ON user_skill(skills2_id);
 
 -- 4. populate database
 INSERT INTO user2 (id, first_name, last_name, ready_to_work)
-VALUES ('019b3dbe-8915-76fe-826b-4a98fdaf17dc', 'gigel', 'barosanu', true),
-       ('019b3dbe-f650-7799-84c2-a70307d6ac5c', 'fane', 'babanu', true),
-       ('019b3dbf-1307-7a1d-84d9-e8f17cfc77c1', 'gica', 'petrescu', false),
-       ('019b3dbf-31b5-7ac3-a15c-b946dcbb8a90', 'faraonu', 'ginitoru', false);
+VALUES ('019b3dbe-8915-76fe-826b-4a98fdaf17dc', 'john', 'snow', true),
+       ('019b3dbe-f650-7799-84c2-a70307d6ac5c', 'arnold', 'schwarzenegger', true),
+       ('019b3dbf-1307-7a1d-84d9-e8f17cfc77c1', 'sylvester', 'stallone', false),
+       ('019b3dbf-31b5-7ac3-a15c-b946dcbb8a90', 'bruce', 'willis', false);
 
 
 INSERT INTO skills2 (id, path, skill_name)
@@ -41,9 +41,7 @@ VALUES ('019b3dc0-f538-7b3a-8c1a-ad9548af7a04', 'software.backend.java', 'java')
        ('019b3dca-89e1-74ad-ba11-42cde7ecb217', 'ai.gen_ai.rag', 'rag'),
        ('019b3dca-c496-71b1-9275-df0ddb9782e4', 'ai.deep.learning.pytorch', 'pytorch'),
        ('019b3dca-feeb-7a00-a3d9-cd2bc3eb89a9', 'ai.deep.learning.tensorflow', 'tensorflow'),
-       ('019b3dcb-17ef-7c44-ad3d-c1b3343bded3', 'ai.machine_learning.python', 'python'),
        ('019b3dcb-2cdd-73e3-9c5a-fcaed4543e61', 'ai.machine_learning.random_forest', 'random forest'),
-       ('019b3dcb-3ffb-7c91-976d-267bf8ddefd4', 'ai.machine_learning', 'java'),
        ('019b3dcb-56d1-7e92-a9da-1e46f03a2d4d', 'ai.computer_vision.stable_diffusion', 'stable diffusion'),
        ('019b3dcb-6b5b-7344-a70a-b4c8a2c72fa6', 'ai.computer_vision.yolo', 'yolo'),
        ('019b3dcb-7d9e-7b4f-b3e6-69a778047c94', 'cloud.azure.azure', 'azure'),
@@ -86,5 +84,5 @@ VALUES
 ('0193eb7a-5b0f-7f11-8000-29d0e1f2a3b4', '4', '019b3dbf-1307-7a1d-84d9-e8f17cfc77c1', '019b3dc2-e615-7905-89ee-bd1ed70b1dfd'), -- python (backend)
 
 -- FANE (019b3dbe-f650-7799-84c2-a70307d6ac5c)
-('0193eb7a-5b10-756d-8000-3ad1e2f3a4b5', '3', '019b3dbe-f650-7799-84c2-a70307d6ac5c', '019b3dcb-17ef-7c44-ad3d-c1b3343bded3'), -- python (ai)
+('0193eb7a-5b10-756d-8000-3ad1e2f3a4b5', '3', '019b3dbe-f650-7799-84c2-a70307d6ac5c', '019b3dc2-e615-7905-89ee-bd1ed70b1dfd'), -- python (backend)
 ('019b4aac-1e9f-74e1-9fd0-ee922c7bef22', '4', '019b3dbe-f650-7799-84c2-a70307d6ac5c', '019b4aa9-85f5-7248-b96d-e436d6c9e1ea'); -- gcp
